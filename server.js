@@ -1,8 +1,12 @@
 /* eslint-env node */
 import { config } from 'dotenv';
 config(); // load .env first
-
+import { jobRepository } from './src/repositories/index.js'
 import app from './src/app.js';
+
+export const createJob = async (data) => {
+  return await jobRepository.createJob(data);
+};
 
 const PORT = process.env.PORT || 8000;
 
@@ -24,6 +28,9 @@ async function init() {
       await connectMongo();
       console.log('MongoDB connected');
     }
+
+
+
 
     // Start server only after DB is initialized
     app.listen(PORT, () => {
