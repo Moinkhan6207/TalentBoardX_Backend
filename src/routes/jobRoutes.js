@@ -1,7 +1,18 @@
 import express from 'express';
-import { createJob } from '../controllers/jobController.js';
+import {
+  createJob,
+  getAllJobs,
+  getJobById,
+  updateJob,
+  deleteJob,
+} from '../controllers/jobController.js';
 
 const router = express.Router();
-router.post('/', createJob);   // POST /api/v1/jobs
-router.get('/', (req,res)=> res.json({ok:true, msg:'jobs root'})); // optional
+
+router.post('/', createJob);
+router.get('/', getAllJobs);
+router.get('/:id', getJobById);
+router.put('/:id', updateJob);
+router.delete('/:id', deleteJob);
+
 export default router;
