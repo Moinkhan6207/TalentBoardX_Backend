@@ -2,6 +2,14 @@ import { applicationRepository } from '../repositories/index.js';
 
 // Apply to a job
 export const applyToJob = async ({ userId, jobId, resumePath }) => {
+
+const job = await jobRepository.getJobById(jobId);
+  if (!job) throw new Error('Job not found');
+
+  // 2️⃣ Check job is active
+  if (!job.isActive) throw new Error('Job is no longer accepting applications');
+
+
   return await applicationRepository.createApplication({
     jobId,
     userId,
