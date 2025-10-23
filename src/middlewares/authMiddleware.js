@@ -1,6 +1,6 @@
 
 import { verifyToken, checkRole } from '../services/authService.js';
-import { createError } from '../utils/customError.js';
+import  {createError}  from '../utils/customError.js';
 
 // ✅ Authentication Middleware (Token Verify)
 export const authenticate = (req, res, next) => {

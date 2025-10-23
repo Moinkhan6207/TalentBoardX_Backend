@@ -5,7 +5,7 @@ const mongoJobRepo = {
     return await Job.create(data);
   },
 
-  async getJobById(id) {
+  async getAllJobById(id) {
     return await Job.findById(id).populate('postedBy', 'name email');
   },
 
