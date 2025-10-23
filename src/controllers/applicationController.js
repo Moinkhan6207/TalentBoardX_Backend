@@ -44,3 +44,14 @@ export const getApplicationById = async (req, res, next) => {
     next(error);
   }
 };
+
+
+
+export const getAllApplications = async (req, res, next) => {
+  try {
+    const apps = await applicationService.getAllApplications();
+    res.status(200).json({ success: true, data: apps });
+  } catch (error) {
+    next(error);
+  }
+};
