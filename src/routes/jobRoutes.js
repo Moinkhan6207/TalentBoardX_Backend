@@ -1,18 +1,13 @@
 import express from 'express';
-import {
-  createJob,
-  getAllJobs,
-  getJobById,
-  updateJob,
-  deleteJob,
-} from '../controllers/jobController.js';
+import { createJob, deleteJob } from '../controllers/jobController.js';
+import { authenticate, authorize } from '../middlewares/authMiddleware.js';
 
 const router = express.Router();
 
-router.post('/', createJob);
-router.get('/', getAllJobs);
-router.get('/:id', getJobById);
-router.put('/:id', updateJob);
-router.delete('/:id', deleteJob);
+// ✅ Only employer or admin can create job
+router.post('/', authenticate, authorize('employer', 'admin'), createJob);
+
+// ✅ Only admin can delete job
+router.delete('/:id', authenticate, authorize('admin'), deleteJob);
 
 export default router;
