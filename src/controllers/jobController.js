@@ -33,16 +33,19 @@ export const getAllJobById = async (req, res, next) => {
   }
 };
 
-// ✅ Update Job
 export const updateJob = async (req, res, next) => {
   try {
+    // ✅ Use partial validation
     const updateData = JobUpdateSchema.parse(req.body);
     const updatedJob = await jobService.updateJob(req.params.id, updateData);
+    if (!updatedJob)
+      return res.status(404).json({ success: false, message: 'Job not found' });
     res.status(200).json({ success: true, data: updatedJob });
   } catch (error) {
     next(error);
   }
 };
+
 
 // ✅ Delete Job
 export const deleteJob = async (req, res, next) => {

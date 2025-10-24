@@ -1,22 +1,19 @@
 import mongoose from 'mongoose';
-import { z } from 'zod';
 
 const JobSchema = new mongoose.Schema(
   {
     title: { type: String, required: true },
     description: { type: String, required: true },
     location: { type: String, required: true },
-    jobType: z
-    .string()
-    .transform((val) => val.trim().toLowerCase())
-    .refine(
-      (val) => ["full-time", "part-time", "contract"].includes(val),
-      { message: "Invalid job type. Use Full-Time, Part-Time, or Contract" }
-    ),
+    jobType: {
+      type: String,
+      enum: ['full-time', 'part-time', 'contract'], // ✅ FIXED: replaced zod logic with enum
+      required: true,
+    },
     company: { type: String, required: true },
-    postedBy: { type: String, required: true },
+    postedBy: { type: String, required: true }, // ✅ keep it string for now (optional objectId later)
     isActive: { type: Boolean, default: true },
-    skills: [String],
+    skills: [{ type: String }],
   },
   { timestamps: true }
 );

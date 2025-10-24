@@ -14,7 +14,7 @@ export const JobCreateSchema = z.object({
   ),
 
   company: z.string().min(2, "Company name is required"),
-  postedBy: z.string().min(5, "PostedBy must be a valid user id"),
+  postedBy: z.string().optional(),
   skills: z.array(z.string()).optional(), // optional array of strings
 });
 

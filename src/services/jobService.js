@@ -18,12 +18,16 @@ export const getAllJobById = async (id) => {
   return job;
 };
 
-// ✅ Update job details
 export const updateJob = async (id, updateData) => {
-  const job = await jobRepository.getAllJobById(id); // ✅ FIXED HERE
+  const job = await jobRepository.getAllJobById(id);
   if (!job) throw createError('Job not found', 404);
-  return await jobRepository.updateJob(id, updateData);
+
+  const updatedJob = await jobRepository.updateJob(id, updateData);
+  if (!updatedJob) throw createError('Failed to update job', 400);
+
+  return updatedJob;
 };
+
 
 // ✅ Delete job
 export const deleteJob = async (id) => {

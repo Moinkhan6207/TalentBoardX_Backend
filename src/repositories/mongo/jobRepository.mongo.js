@@ -22,8 +22,20 @@ const mongoJobRepo = {
   },
 
   async updateJob(id, updateData) {
-    return await Job.findByIdAndUpdate(id, updateData, { new: true });
-  },
+  const job = await Job.findById(id);
+  if (!job) return null;
+
+  // ✅ Update only the provided fields
+  Object.keys(updateData).forEach((key) => {
+    job[key] = updateData[key];
+  });
+
+  // ✅ Save without requiring all fields again
+  await job.save({ validateBeforeSave: false }); // this disables mongoose required validation
+
+  return job;
+},
+
 
   async deleteJob(id) {
     return await Job.findByIdAndDelete(id);
