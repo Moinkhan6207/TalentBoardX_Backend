@@ -1,15 +1,9 @@
+// src/services/applicationService.js
 import { applicationRepository } from '../repositories/index.js';
+import { createError } from '../utils/customError.js';
 
-// Apply to a job
 export const applyToJob = async ({ userId, jobId, resumePath }) => {
-
-const job = await jobRepository.getJobById(jobId);
-  if (!job) throw new Error('Job not found');
-
-  // 2️⃣ Check job is active
-  if (!job.isActive) throw new Error('Job is no longer accepting applications');
-
-
+  // Optionally check if job exists here by calling jobRepository
   return await applicationRepository.createApplication({
     jobId,
     userId,
@@ -20,12 +14,22 @@ const job = await jobRepository.getJobById(jobId);
   });
 };
 
-// Get all applications of current user
 export const getApplicationsByUser = async (userId) => {
-  return await applicationRepository.findByUser(userId);
+  return await applicationRepository.getApplicationsByUser(userId);
 };
 
-// Get single application
 export const getApplicationById = async (id) => {
-  return await applicationRepository.findById(id);
+  const app = await applicationRepository.getApplicationById(id);
+  if (!app) throw createError('Application not found', 404);
+  return app;
+};
+
+export const getAllApplications = async () => {
+  return await applicationRepository.getAllApplications();
+};
+
+export const deleteApplication = async (id) => {
+  const app = await applicationRepository.getApplicationById(id);
+  if (!app) throw createError('Application not found', 404);
+  return await applicationRepository.deleteApplication(id);
 };
